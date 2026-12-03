@@ -20,6 +20,26 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Authentication
+
+The login and signup pages call the Next.js auth routes, which forward requests to
+`http://localhost:8000/api/login` and `/api/signup`. Set `API_BASE_URL` on the
+Next.js server when the backend is hosted somewhere else.
+
+The returned Supabase session is stored in a server-set, `HttpOnly`, `SameSite=Lax`
+cookie; tokens are not exposed to browser JavaScript. The cookie expires according
+to `expires_at`, `expires_in`, or the access token's `exp` claim. On app startup,
+the shared auth provider verifies the cookie through the backend's `/api/me`
+endpoint. A 401 clears the cookie and returns the UI to the logged-out state.
+The provider also updates the navbar and logs the user out when the access-token
+expiry is reached.
+
+The backend contract does not currently include a refresh-token or sign-out
+endpoint, and no Supabase project URL/key is configured here. Therefore, expired
+access tokens require the user to log in again, and logout clears the local cookie
+without revoking the refresh token at Supabase. Add a server-side refresh/sign-out
+endpoint or provide server-only Supabase configuration to support those flows.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
