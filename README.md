@@ -53,5 +53,6 @@ running Verisk service as well.
 
 3. Open [http://localhost:3000](http://localhost:3000).
 
-The website looks for the service at `http://localhost:8000` by default. If
-yours runs elsewhere, set `API_BASE_URL` in a local `.env.local` file.
+The website uses the hosted service at
+`https://fluentai-backend-1.onrender.com` by default. To use another backend,
+set `API_BASE_URL` in a local `.env.local` file.
