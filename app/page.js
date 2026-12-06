@@ -14,15 +14,26 @@ export default function Home() {
   const [status, setStatus] = useState("idle");
   const [searchedQuery, setSearchedQuery] = useState("");
   const [activeSource, setActiveSource] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  async function handleSearch(event) {
-    event.preventDefault();
-    const searchTerm = query.trim();
+  function handleReturnHome() {
+    setQuery("");
+    setResults({});
+    setStatus("idle");
+    setSearchedQuery("");
+    setActiveSource("all");
+    setCurrentPage(1);
+  }
+
+  async function runSearch(term) {
+    const searchTerm = term.trim();
     if (!searchTerm) return;
 
+    setQuery(searchTerm);
     setStatus("loading");
     setSearchedQuery(searchTerm);
     setActiveSource("all");
+    setCurrentPage(1);
 
     try {
       const data = await searchProducts(searchTerm);
@@ -35,12 +46,17 @@ export default function Home() {
     }
   }
 
+  function handleSearch(event) {
+    event.preventDefault();
+    runSearch(query);
+  }
+
   const sources = getSources(results);
   const rankedItems = rankProducts(results, activeSource);
 
   return (
     <main className="page-shell">
-      <Header />
+      <Header onHomeClick={handleReturnHome} />
       <SearchBar
         query={query}
         onQueryChange={setQuery}
@@ -50,7 +66,7 @@ export default function Home() {
       />
 
       {status === "idle" && (
-        <SearchSuggestions onSelect={(suggestion) => setQuery(suggestion)} />
+        <SearchSuggestions onSelect={runSearch} />
       )}
       {status === "loading" && <LoadingState />}
       {status === "error" && <ErrorState />}
@@ -61,6 +77,9 @@ export default function Home() {
           sources={sources}
           activeSource={activeSource}
           onSourceChange={setActiveSource}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+          onReturnHome={handleReturnHome}
         />
       )}
     </main>

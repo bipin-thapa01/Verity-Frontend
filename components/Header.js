@@ -15,7 +15,7 @@ function LogoMark() {
   );
 }
 
-export default function Header() {
+export default function Header({ onHomeClick }) {
   const { user, ready, authNotice, clearAuthNotice, logout } = useAuth();
   const [logoutError, setLogoutError] = useState("");
 
@@ -33,7 +33,12 @@ export default function Header() {
   return (
     <>
       <nav className="topbar" aria-label="Main navigation">
-        <Link className="brand" href="/" aria-label="Verisk home">
+        <Link
+          className="brand"
+          href="/"
+          aria-label="Verisk home"
+          onClick={onHomeClick}
+        >
           <LogoMark />
           <span>verisk</span>
         </Link>

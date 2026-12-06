@@ -1,56 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Verisk
 
-## Getting Started
+### Compare products and shop with more confidence.
 
-First, run the development server:
+Verisk helps you explore product options from different sources in one place.
+Search for an item, compare prices and trust information, and open the listing
+that works for you.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![Verisk product search homepage](./public/home-page.png)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Find the right product
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Search for something you want to buy, or choose a popular search.
+2. Compare matching listings and narrow them down by source.
+3. Browse results, review product details, ratings, and seller information.
+4. Visit the retailer's page when you're ready to learn more or make a purchase.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You can browse up to 10 products at a time and switch pages to see more results.
+Searching does not require an account. Sign-in features are available when the
+service is configured.
 
-## Authentication
+## A few things to know
 
-The login and signup pages call the Next.js auth routes, which forward requests to
-`http://localhost:8000/api/login` and `/api/signup`. Set `API_BASE_URL` on the
-Next.js server when the backend is hosted somewhere else.
+- Prices and availability can change; confirm them with the retailer.
+- Product ratings and trust information are provided to help with comparison,
+  not as a guarantee or endorsement.
+- The products shown depend on the search and the sources available to Verisk.
 
-The returned Supabase session is stored in a server-set, `HttpOnly`, `SameSite=Lax`
-cookie; tokens are not exposed to browser JavaScript. The cookie expires according
-to `expires_at`, `expires_in`, or the access token's `exp` claim. On app startup,
-the shared auth provider verifies the cookie through the backend's `/api/me`
-endpoint. A 401 clears the cookie and returns the UI to the logged-out state.
-The provider also updates the navbar and logs the user out when the access-token
-expiry is reached.
+## Try Verisk on your computer
 
-The backend contract does not currently include a refresh-token or sign-out
-endpoint, and no Supabase project URL/key is configured here. Therefore, expired
-access tokens require the user to log in again, and logout clears the local cookie
-without revoking the refresh token at Supabase. Add a server-side refresh/sign-out
-endpoint or provide server-only Supabase configuration to support those flows.
+The project includes the website. Product search and account features need a
+running Verisk service as well.
 
-## Learn More
+1. Install Node.js and npm.
+2. In this folder, install the website dependencies and start the app:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm ci
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Open [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The website looks for the service at `http://localhost:8000` by default. If
+yours runs elsewhere, set `API_BASE_URL` in a local `.env.local` file.
