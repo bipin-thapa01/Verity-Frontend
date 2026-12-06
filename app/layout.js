@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Verisk — Find the right buy",
+  title: "Verisk - Find the right buy",
   description: "Search and compare products across trusted sources.",
 };
 
