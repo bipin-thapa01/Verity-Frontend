@@ -15,8 +15,10 @@ that works for you.
 3. Browse results, review product details, ratings, and seller information.
 4. Select any two products, including products on different pages, to compare
    their prices, ratings, trust scores, sellers, and availability side by side.
-5. On Daraz Nepal listings, choose **View comments** on a result or in its
-   product details to read customer reviews.
+5. On Daraz Nepal listings, choose **Detailed Analysis** on a result or in its
+   product details to see the trust score, its product and review components, an
+   AI-generated review summary, and selected positive and negative reviews.
+   Without written comments, the score uses product information only.
 6. Select a product photo or review photo to view the full image on screen.
    Images scale to fit without being cropped.
 7. Visit a retailer's page when you're ready to learn more or make a purchase.
@@ -30,6 +32,10 @@ service is configured.
 - Prices and availability can change; confirm them with the retailer.
 - Product ratings and trust information are provided to help with comparison,
   not as a guarantee or endorsement.
+- If the search service is waking after inactivity, keep the page open. Your
+  search will retry automatically and show results when the service is ready.
+- Review sentiment and trust scores are estimates; they do not verify a
+  product's or seller's authenticity.
 - The products shown depend on the search and the sources available to Verisk.
 
 ## Try Verisk on your computer

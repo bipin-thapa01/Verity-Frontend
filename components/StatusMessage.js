@@ -1,8 +1,19 @@
-export function LoadingState() {
+export function LoadingState({ isBackendWaking = false }) {
   return (
-    <section className="loading-state" aria-live="polite">
+    <section
+      className={`loading-state${isBackendWaking ? " is-waking" : ""}`}
+      aria-live="polite"
+    >
       <span className="loader" />
-      <p>Comparing products across sources...</p>
+      {isBackendWaking ? (
+        <p>
+          The search service may be waking after inactivity. This can take a
+          little while. Keep this page open; your search will retry
+          automatically.
+        </p>
+      ) : (
+        <p>Comparing products across sources...</p>
+      )}
     </section>
   );
 }
@@ -13,7 +24,10 @@ export function ErrorState() {
       <span className="message-icon">!</span>
       <div>
         <h2>Couldn&apos;t reach the search service</h2>
-        <p>Make sure the API at localhost:8000 is running, then try again.</p>
+        <p>
+          It may be starting up or temporarily unavailable. Please try again
+          shortly.
+        </p>
       </div>
     </section>
   );
