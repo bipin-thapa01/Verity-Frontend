@@ -1,6 +1,9 @@
+import { useCallback, useRef, useState } from "react";
 import { EmptyState } from "@/components/StatusMessage";
+import ProductComparison from "@/components/ProductComparison";
 import ProductCard from "@/components/ProductCard";
 import SourceTabs from "@/components/SourceTabs";
+import { getProductComparisonKey } from "@/lib/product-comparison";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -13,7 +16,16 @@ export default function ResultsSection({
   currentPage,
   onPageChange,
   onReturnHome,
+  comparisonItems,
+  onToggleComparison,
+  onClearComparison,
 }) {
+  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const comparisonButtonRef = useRef(null);
+  const comparisonKeys = new Set(
+    comparisonItems.map(getProductComparisonKey)
+  );
+  const closeComparison = useCallback(() => setComparisonOpen(false), []);
   const pageCount = Math.ceil(rankedItems.length / ITEMS_PER_PAGE);
   const firstItemIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const pageItems = rankedItems.slice(
@@ -22,7 +34,10 @@ export default function ResultsSection({
   );
 
   return (
-    <section className="results-section" aria-live="polite">
+    <section
+      className={`results-section${comparisonItems.length ? " has-comparison-selection" : ""}`}
+      aria-live="polite"
+    >
       <header className="results-header">
         <div>
           <p className="results-kicker">Results for</p>
@@ -52,6 +67,16 @@ export default function ResultsSection({
             onPageChange(1);
           }}
         />
+      )}
+
+      {rankedItems.length > 0 && (
+        <div className="comparison-tip">
+          <span aria-hidden="true">⇄</span>
+          <p>
+            <strong>Compare any two products.</strong> Add two from the results,
+            even across different pages, to review them side by side.
+          </p>
+        </div>
       )}
 
       {rankedItems.length === 0 ? (
@@ -103,10 +128,84 @@ export default function ResultsSection({
                 key={`${item.source}-${item.itemId || firstItemIndex + index}`}
                 item={item}
                 index={firstItemIndex + index}
+                isCompared={comparisonKeys.has(
+                  getProductComparisonKey(item)
+                )}
+                comparisonLimitReached={comparisonItems.length === 2}
+                onToggleComparison={onToggleComparison}
               />
             ))}
           </div>
         </>
+      )}
+
+      {comparisonItems.length > 0 && (
+        <aside
+          className="comparison-tray"
+          aria-label="Product comparison"
+          aria-live="polite"
+        >
+          <div className="comparison-tray-heading">
+            <strong>{comparisonItems.length} of 2 selected</strong>
+            <span>
+              {comparisonItems.length === 1
+                ? "Choose one more product."
+                : "Your comparison is ready."}
+            </span>
+          </div>
+          <div className="comparison-tray-slots">
+            {comparisonItems.map((item, index) => (
+              <div
+                className="comparison-tray-item"
+                key={getProductComparisonKey(item)}
+              >
+                <span className="comparison-slot-label">Option {index + 1}</span>
+                <span className="comparison-tray-name">
+                  {item.name || "Unnamed product"}
+                </span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${item.name || "product"} from comparison`}
+                  onClick={() => onToggleComparison(item)}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+            {comparisonItems.length < 2 && (
+              <div className="comparison-slot-empty">
+                <span aria-hidden="true">+</span>
+                <span>Select one more product</span>
+              </div>
+            )}
+          </div>
+          <div className="comparison-tray-actions">
+            <button
+              className="comparison-clear-button"
+              type="button"
+              onClick={onClearComparison}
+            >
+              Clear
+            </button>
+            <button
+              className="comparison-open-button"
+              type="button"
+              ref={comparisonButtonRef}
+              disabled={comparisonItems.length !== 2}
+              onClick={() => setComparisonOpen(true)}
+            >
+              Compare side by side
+            </button>
+          </div>
+        </aside>
+      )}
+
+      {comparisonOpen && comparisonItems.length === 2 && (
+        <ProductComparison
+          items={comparisonItems}
+          onClose={closeComparison}
+          returnFocusRef={comparisonButtonRef}
+        />
       )}
     </section>
   );

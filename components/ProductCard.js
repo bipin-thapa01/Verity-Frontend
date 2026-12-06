@@ -3,14 +3,24 @@
 import { useCallback, useRef, useState } from "react";
 import { StarIcon } from "@/components/icons";
 import ProductDetails from "@/components/ProductDetails";
-import { getProductUrl } from "@/lib/product-url";
+import ProductReviewAnalysis from "@/components/ProductReviewAnalysis";
+import {
+  getProductUrl,
+  isDarazNepalProductUrl,
+} from "@/lib/product-url";
 
 function formatTrust(score) {
   const value = Number(score);
   return Number.isFinite(value) ? `${Math.round(value * 100)}%` : "—";
 }
 
-export default function ProductCard({ item, index }) {
+export default function ProductCard({
+  item,
+  index,
+  isCompared,
+  comparisonLimitReached,
+  onToggleComparison,
+}) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const detailsButtonRef = useRef(null);
   const closeDetails = useCallback(() => {
@@ -86,26 +96,50 @@ export default function ProductCard({ item, index }) {
         )}
         <div className="card-actions">
           <button
-            ref={detailsButtonRef}
-            className="card-hint"
+            className="compare-card-button"
             type="button"
-            aria-haspopup="dialog"
-            aria-expanded={detailsOpen}
-            onClick={() => setDetailsOpen(true)}
+            aria-pressed={isCompared}
+            disabled={!isCompared && comparisonLimitReached}
+            title={
+              !isCompared && comparisonLimitReached
+                ? "Remove a selected product before choosing another."
+                : undefined
+            }
+            onClick={() => onToggleComparison(item)}
           >
-            View product details <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">{isCompared ? "✓" : "+"}</span>
+            {isCompared
+              ? "Added to comparison"
+              : comparisonLimitReached
+                ? "Remove a pick to add another"
+                : "Add to comparison"}
           </button>
-          {productUrl && (
-            <a
-              className="card-store-link"
-              href={productUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => event.stopPropagation()}
-            >
-              Visit store <span aria-hidden="true">↗</span>
-            </a>
+          {isDarazNepalProductUrl(item.itemUrl) && (
+            <ProductReviewAnalysis item={item} />
           )}
+          <div className="card-action-links">
+            <button
+              ref={detailsButtonRef}
+              className="card-hint"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={detailsOpen}
+              onClick={() => setDetailsOpen(true)}
+            >
+              View product details <span aria-hidden="true">↗</span>
+            </button>
+            {productUrl && (
+              <a
+                className="card-store-link"
+                href={productUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+              >
+                Visit store <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

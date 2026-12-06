@@ -6,6 +6,7 @@ import SearchBar from "@/components/SearchBar";
 import SearchSuggestions from "@/components/SearchSuggestions";
 import ResultsSection from "@/components/ResultsSection";
 import { ErrorState, LoadingState } from "@/components/StatusMessage";
+import { getProductComparisonKey } from "@/lib/product-comparison";
 import { getSources, rankProducts, searchProducts } from "@/lib/search";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
   const [searchedQuery, setSearchedQuery] = useState("");
   const [activeSource, setActiveSource] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
+  const [comparisonItems, setComparisonItems] = useState([]);
 
   function handleReturnHome() {
     setQuery("");
@@ -23,6 +25,23 @@ export default function Home() {
     setSearchedQuery("");
     setActiveSource("all");
     setCurrentPage(1);
+    setComparisonItems([]);
+  }
+
+  function handleToggleComparison(item) {
+    const itemKey = getProductComparisonKey(item);
+    setComparisonItems((currentItems) => {
+      const alreadySelected = currentItems.some(
+        (currentItem) => getProductComparisonKey(currentItem) === itemKey
+      );
+      if (alreadySelected) {
+        return currentItems.filter(
+          (currentItem) => getProductComparisonKey(currentItem) !== itemKey
+        );
+      }
+
+      return currentItems.length < 2 ? [...currentItems, item] : currentItems;
+    });
   }
 
   async function runSearch(term) {
@@ -34,6 +53,7 @@ export default function Home() {
     setSearchedQuery(searchTerm);
     setActiveSource("all");
     setCurrentPage(1);
+    setComparisonItems([]);
 
     try {
       const data = await searchProducts(searchTerm);
@@ -80,6 +100,9 @@ export default function Home() {
           currentPage={currentPage}
           onPageChange={setCurrentPage}
           onReturnHome={handleReturnHome}
+          comparisonItems={comparisonItems}
+          onToggleComparison={handleToggleComparison}
+          onClearComparison={() => setComparisonItems([])}
         />
       )}
     </main>

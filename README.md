@@ -13,7 +13,13 @@ that works for you.
 1. Search for something you want to buy, or choose a popular search.
 2. Compare matching listings and narrow them down by source.
 3. Browse results, review product details, ratings, and seller information.
-4. Visit the retailer's page when you're ready to learn more or make a purchase.
+4. Select any two products, including products on different pages, to compare
+   their prices, ratings, trust scores, sellers, and availability side by side.
+5. On Daraz Nepal listings, choose **View comments** on a result or in its
+   product details to read customer reviews.
+6. Select a product photo or review photo to view the full image on screen.
+   Images scale to fit without being cropped.
+7. Visit a retailer's page when you're ready to learn more or make a purchase.
 
 You can browse up to 10 products at a time and switch pages to see more results.
 Searching does not require an account. Sign-in features are available when the
