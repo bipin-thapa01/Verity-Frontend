@@ -61,3 +61,7 @@ running Verisk service as well.
 The website uses the hosted service at
 `https://fluentai-backend-1.onrender.com` by default. To use another backend,
 set `API_BASE_URL` in a local `.env.local` file.
+
+For deployments on a custom domain, set `NEXT_PUBLIC_SITE_URL` to the site's
+origin so social preview image URLs use the correct host. Vercel deployments
+can use the platform-provided URL when this variable is not set.
