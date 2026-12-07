@@ -47,16 +47,29 @@ export default function Header({ onHomeClick }) {
             <span className="nav-loading">Checking session</span>
           ) : user ? (
             <>
-              <span className="nav-user" title={user.email}>
-                <span className="user-avatar">
-                  {(user.user_metadata?.name || user.email || "U")
-                    .charAt(0)
-                    .toUpperCase()}
-                </span>
-                <span className="nav-user-name">
-                  {user.user_metadata?.name || user.email}
-                </span>
-              </span>
+              <details className="nav-profile-menu">
+                <summary
+                  className="nav-user nav-profile-summary"
+                  title={user.email}
+                  aria-label={`Open profile menu for ${user.user_metadata?.name || user.email}`}
+                >
+                  <span className="user-avatar">
+                    {(user.user_metadata?.name || user.email || "U")
+                      .charAt(0)
+                      .toUpperCase()}
+                  </span>
+                  <span className="nav-user-name">
+                    {user.user_metadata?.name || user.email}
+                  </span>
+                  <span className="nav-profile-chevron" aria-hidden="true">
+                    ▾
+                  </span>
+                </summary>
+                <div className="nav-profile-dropdown">
+                  <Link href="/settings">Settings</Link>
+                  <Link href="/history">Search history</Link>
+                </div>
+              </details>
               <button
                 className="nav-button nav-button-muted"
                 type="button"

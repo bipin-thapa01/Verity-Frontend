@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 const AuthContext = createContext(null);
 
@@ -38,6 +45,12 @@ export function AuthProvider({ children }) {
   const [sessionExpiresAt, setSessionExpiresAt] = useState(null);
   const [ready, setReady] = useState(false);
   const [authNotice, setAuthNotice] = useState("");
+
+  const updateUser = useCallback((nextUser) => setUser(nextUser), []);
+  const clearUser = useCallback(() => {
+    setUser(null);
+    setSessionExpiresAt(null);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -153,12 +166,14 @@ export function AuthProvider({ children }) {
       user,
       ready,
       authNotice,
+      updateUser,
+      clearUser,
       clearAuthNotice: () => setAuthNotice(""),
       login,
       signup,
       logout,
     }),
-    [user, ready, authNotice]
+    [user, ready, authNotice, updateUser, clearUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

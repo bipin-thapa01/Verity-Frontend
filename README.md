@@ -11,21 +11,26 @@ that works for you.
 ## Find the right product
 
 1. Search for something you want to buy, or choose a popular search.
-2. Compare matching listings and narrow them down by source.
+2. Browse Daraz and Hamrobazaar in separate, swipeable rows. Scroll or use the
+   arrows to explore listings, and filter by source.
 3. Browse results, review product details, ratings, and seller information.
-4. Select any two products, including products on different pages, to compare
-   their prices, ratings, trust scores, sellers, and availability side by side.
-5. On Daraz Nepal listings, choose **Detailed Analysis** on a result or in its
+4. Open the profile menu in the navigation. Choose **Settings** to update your
+   display name or password, or **Search history** to revisit past searches.
+   Select a history entry to run that search again.
+5. Select any two products, including products from different sources, to
+   compare their prices, ratings, trust scores, sellers, and availability side
+   by side.
+6. On Daraz Nepal listings, choose **Detailed Analysis** on a result or in its
    product details to see the trust score, its product and review components, an
    AI-generated review summary, and selected positive and negative reviews.
    Without written comments, the score uses product information only.
-6. Select a product photo or review photo to view the full image on screen.
+7. Select a product photo or review photo to view the full image on screen.
    Images scale to fit without being cropped.
-7. Visit a retailer's page when you're ready to learn more or make a purchase.
+8. Visit a retailer's page when you're ready to learn more or make a purchase.
 
-You can browse up to 10 products at a time and switch pages to see more results.
-Searching does not require an account. Sign-in features are available when the
-service is configured.
+All search results are available in horizontally scrollable source rows.
+Searching does not require an account. Saving search history and managing an
+account require sign-in.
 
 ## A few things to know
 

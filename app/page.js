@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Header from "@/components/Header";
 import SearchBar from "@/components/SearchBar";
 import SearchSuggestions from "@/components/SearchSuggestions";
+import ShoppingBackground from "@/components/ShoppingBackground";
 import ResultsSection from "@/components/ResultsSection";
 import { ErrorState, LoadingState } from "@/components/StatusMessage";
 import { getProductComparisonKey } from "@/lib/product-comparison";
@@ -21,7 +22,6 @@ export default function Home() {
   const [status, setStatus] = useState("idle");
   const [searchedQuery, setSearchedQuery] = useState("");
   const [activeSource, setActiveSource] = useState("all");
-  const [currentPage, setCurrentPage] = useState(1);
   const [comparisonItems, setComparisonItems] = useState([]);
   const searchControllerRef = useRef(null);
   const wakeNoticeTimerRef = useRef(null);
@@ -39,7 +39,6 @@ export default function Home() {
     setStatus("idle");
     setSearchedQuery("");
     setActiveSource("all");
-    setCurrentPage(1);
     setComparisonItems([]);
   }
 
@@ -69,7 +68,7 @@ export default function Home() {
     });
   }
 
-  async function runSearch(term) {
+  const runSearch = useCallback(async (term) => {
     const searchTerm = term.trim();
     if (!searchTerm || searchControllerRef.current) return;
 
@@ -84,7 +83,6 @@ export default function Home() {
     setStatus("loading");
     setSearchedQuery(searchTerm);
     setActiveSource("all");
-    setCurrentPage(1);
     setComparisonItems([]);
 
     wakeNoticeTimerRef.current = setTimeout(() => {
@@ -124,7 +122,16 @@ export default function Home() {
         setIsBackendWaking(false);
       }
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    const historyQuery = new URLSearchParams(window.location.search).get(
+      "search"
+    );
+    if (historyQuery?.trim()) {
+      void runSearch(historyQuery);
+    }
+  }, [runSearch]);
 
   function handleSearch(event) {
     event.preventDefault();
@@ -136,6 +143,7 @@ export default function Home() {
 
   return (
     <main className="page-shell">
+      <ShoppingBackground />
       <Header onHomeClick={handleReturnHome} />
       <SearchBar
         query={query}
@@ -164,8 +172,6 @@ export default function Home() {
           sources={sources}
           activeSource={activeSource}
           onSourceChange={setActiveSource}
-          currentPage={currentPage}
-          onPageChange={setCurrentPage}
           onReturnHome={handleReturnHome}
           comparisonItems={comparisonItems}
           onToggleComparison={handleToggleComparison}

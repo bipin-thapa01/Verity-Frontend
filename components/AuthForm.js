@@ -70,7 +70,14 @@ export default function AuthForm({ mode }) {
         }
       }
 
-      router.replace("/");
+      const redirectTo = new URLSearchParams(window.location.search).get(
+        "redirectTo"
+      );
+      const destination =
+        redirectTo?.startsWith("/") && !redirectTo.startsWith("//")
+          ? redirectTo
+          : "/";
+      router.replace(destination);
       router.refresh();
     } catch (requestError) {
       if (

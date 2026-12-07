@@ -1,11 +1,9 @@
 import { useCallback, useRef, useState } from "react";
 import { EmptyState } from "@/components/StatusMessage";
 import ProductComparison from "@/components/ProductComparison";
-import ProductCard from "@/components/ProductCard";
+import SourceProductCarousel from "@/components/SourceProductCarousel";
 import SourceTabs from "@/components/SourceTabs";
 import { getProductComparisonKey } from "@/lib/product-comparison";
-
-const ITEMS_PER_PAGE = 10;
 
 export default function ResultsSection({
   searchedQuery,
@@ -13,8 +11,6 @@ export default function ResultsSection({
   sources,
   activeSource,
   onSourceChange,
-  currentPage,
-  onPageChange,
   onReturnHome,
   comparisonItems,
   onToggleComparison,
@@ -26,12 +22,17 @@ export default function ResultsSection({
     comparisonItems.map(getProductComparisonKey)
   );
   const closeComparison = useCallback(() => setComparisonOpen(false), []);
-  const pageCount = Math.ceil(rankedItems.length / ITEMS_PER_PAGE);
-  const firstItemIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const pageItems = rankedItems.slice(
-    firstItemIndex,
-    firstItemIndex + ITEMS_PER_PAGE
-  );
+  const itemsBySource = new Map(sources.map(({ name }) => [name, []]));
+  rankedItems.forEach((item, rank) => {
+    const sourceItems = itemsBySource.get(item.source);
+    if (sourceItems) sourceItems.push({ item, rank });
+  });
+  const sourceRows = Array.from(itemsBySource.entries())
+    .filter(
+      ([source, items]) =>
+        items.length > 0 && (activeSource === "all" || source === activeSource)
+    )
+    .map(([source, items]) => ({ source, items }));
 
   return (
     <section
@@ -62,10 +63,7 @@ export default function ResultsSection({
           sources={sources}
           activeSource={activeSource}
           itemCount={rankedItems.length}
-          onChange={(source) => {
-            onSourceChange(source);
-            onPageChange(1);
-          }}
+          onChange={onSourceChange}
         />
       )}
 
@@ -74,7 +72,8 @@ export default function ResultsSection({
           <span aria-hidden="true">⇄</span>
           <p>
             <strong>Compare any two products.</strong> Add two from the results,
-            even across different pages, to review them side by side.
+            including products from different sources, to review them side by
+            side.
           </p>
         </div>
       )}
@@ -82,61 +81,19 @@ export default function ResultsSection({
       {rankedItems.length === 0 ? (
         <EmptyState />
       ) : (
-        <>
-          {pageCount > 1 && (
-            <nav className="pagination" aria-label="Product result pages">
-              <span className="pagination-summary">
-                Showing {firstItemIndex + 1}-
-                {Math.min(firstItemIndex + ITEMS_PER_PAGE, rankedItems.length)}{" "}
-                of {rankedItems.length}
-              </span>
-              <div className="pagination-controls">
-                <button
-                  type="button"
-                  onClick={() => onPageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                >
-                  Previous
-                </button>
-                {Array.from({ length: pageCount }, (_, index) => {
-                  const page = index + 1;
-                  return (
-                    <button
-                      key={page}
-                      type="button"
-                      aria-label={`Page ${page}`}
-                      aria-current={currentPage === page ? "page" : undefined}
-                      onClick={() => onPageChange(page)}
-                    >
-                      {page}
-                    </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => onPageChange(currentPage + 1)}
-                  disabled={currentPage === pageCount}
-                >
-                  Next
-                </button>
-              </div>
-            </nav>
-          )}
-          <div className="product-grid">
-            {pageItems.map((item, index) => (
-              <ProductCard
-                key={`${item.source}-${item.itemId || firstItemIndex + index}`}
-                item={item}
-                index={firstItemIndex + index}
-                isCompared={comparisonKeys.has(
-                  getProductComparisonKey(item)
-                )}
-                comparisonLimitReached={comparisonItems.length === 2}
-                onToggleComparison={onToggleComparison}
-              />
-            ))}
-          </div>
-        </>
+        <div className="source-rows">
+          {sourceRows.map(({ source, items }) => (
+            <SourceProductCarousel
+              key={source}
+              source={source}
+              items={items}
+              resetKey={searchedQuery}
+              comparisonKeys={comparisonKeys}
+              comparisonLimitReached={comparisonItems.length === 2}
+              onToggleComparison={onToggleComparison}
+            />
+          ))}
+        </div>
       )}
 
       {comparisonItems.length > 0 && (
